@@ -80,11 +80,11 @@
           </div>
         </div>
 
-        <!-- БЛОК ФІЛЬТРІВ -->
+        <!-- БЛОК РОЗУМНИХ ЗАЛЕЖНИХ ФІЛЬТРІВ -->
         <div class="lg:col-span-6 bg-[#20242A] p-6 rounded-2xl border border-gray-700 shadow-xl">
           <div class="flex items-center justify-between mb-5 border-b border-gray-700 pb-3">
             <span class="text-base font-extrabold text-white">Підбір шин за параметрами</span>
-            <span class="text-xs text-[#C8F528] font-semibold">R14 – R22 • Легкові • SUV</span>
+            <span class="text-xs text-[#C8F528] font-semibold">Тільки реальні розміри з каталогу</span>
           </div>
 
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -110,9 +110,6 @@
               <label class="block text-xs text-gray-400 mb-1">Сезонність</label>
               <select id="f-season" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
                 <option value="">Всі сезони</option>
-                <option value="Літо">Літо</option>
-                <option value="Зима">Зима</option>
-                <option value="Всесезон">Всесезон</option>
               </select>
             </div>
             <div>
@@ -125,8 +122,6 @@
               <label class="block text-xs text-gray-400 mb-1">Стан</label>
               <select id="f-condition" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
                 <option value="">Будь-який</option>
-                <option value="Нові">Нові</option>
-                <option value="Сток">Сток / Б/В</option>
               </select>
             </div>
           </div>
@@ -453,24 +448,55 @@
       return digits ? `R${digits}` : String(val || "").trim().toUpperCase();
     }
 
+    // РОЗУМНІ ЗАЛЕЖНІ ФІЛЬТРИ:
+    // Кожен список показує тільки ті варіанти, які реально існують в комбінації з іншими обраними полями
     function populateFilterOptions() {
-      const fill = (id, key, defaultLabel, numericSort = false) => {
-        const select = document.getElementById(id);
-        const currentVal = select.value;
-        let unique = [...new Set(products.map(p => p[key]).filter(Boolean))];
-        if (numericSort) {
-          unique.sort((a, b) => Number(String(a).replace(/\D/g, "")) - Number(String(b).replace(/\D/g, "")));
-        } else {
-          unique.sort();
-        }
-        select.innerHTML = `<option value="">${defaultLabel}</option>` +
-          unique.map(v => `<option value="${v}">${v}</option>`).join("");
-        if (unique.includes(currentVal)) select.value = currentVal;
+      const wSel = document.getElementById("f-width");
+      const prSel = document.getElementById("f-profile");
+      const dSel = document.getElementById("f-diameter");
+      const sSel = document.getElementById("f-season");
+      const bSel = document.getElementById("f-brand");
+      const condSel = document.getElementById("f-condition");
+
+      const sel = {
+        width: wSel.value,
+        profile: prSel.value,
+        diameter: dSel.value,
+        season: sSel.value,
+        brand: bSel.value,
+        condition: condSel.value
       };
-      fill("f-width", "width", "Всі", true);
-      fill("f-profile", "profile", "Всі", true);
-      fill("f-diameter", "diameter", "Всі", true);
-      fill("f-brand", "brand", "Всі бренди", false);
+
+      const sortNum = (arr) => arr.sort((a, b) => Number(String(a).replace(/\D/g, "")) - Number(String(b).replace(/\D/g, "")));
+
+      // Фільтрує базу за всіма іншими обраними критеріями, окрім targetKey
+      const matchingOthers = (targetKey) => products.filter(p => {
+        if (targetKey !== "width" && sel.width && p.width !== sel.width) return false;
+        if (targetKey !== "profile" && sel.profile && p.profile !== sel.profile) return false;
+        if (targetKey !== "diameter" && sel.diameter && p.diameter !== sel.diameter) return false;
+        if (targetKey !== "season" && sel.season && p.season !== sel.season) return false;
+        if (targetKey !== "brand" && sel.brand && p.brand !== sel.brand) return false;
+        if (targetKey !== "condition" && sel.condition && p.condition !== sel.condition) return false;
+        return true;
+      });
+
+      const fillSelect = (el, key, defaultLabel, numeric = false) => {
+        const subset = matchingOthers(key);
+        let values = [...new Set(subset.map(p => p[key]).filter(Boolean))];
+        if (numeric) sortNum(values);
+        else values.sort();
+
+        el.innerHTML = `<option value="">${defaultLabel}</option>` +
+          values.map(v => `<option value="${v}">${v}</option>`).join("");
+        el.value = values.includes(sel[key]) ? sel[key] : "";
+      };
+
+      fillSelect(wSel, "width", "Всі", true);
+      fillSelect(prSel, "profile", "Всі", true);
+      fillSelect(dSel, "diameter", "Всі", true);
+      fillSelect(sSel, "season", "Всі сезони", false);
+      fillSelect(bSel, "brand", "Всі бренди", false);
+      fillSelect(condSel, "condition", "Будь-який", false);
     }
 
     async function loadFromGoogleSheet() {
@@ -569,7 +595,6 @@
       }
 
       const actionsEl = document.getElementById("lot-actions");
-      const lotQueryText = encodeURIComponent(`Вітаю! Цікавить шина ${item.brand} ${item.model} ${item.width}/${item.profile} ${item.diameter} (${item.year} р.в.). Чи є реальні фото та актуальна наявність?`);
       if (isAvailable) {
         actionsEl.innerHTML = `
           <button onclick="addToCart(${item.id}); closeLotModal();" class="w-full accent-bg py-3.5 rounded-xl font-extrabold text-sm transition cursor-pointer">
@@ -682,7 +707,7 @@
       }
 
       const sortedList = [...list].sort((a, b) => (b.stock > 0 ? 1 : 0) - (a.stock > 0 ? 1 : 0));
-      const visibleList = sortedList.slice(0, 60);
+      const visibleList = sortedList.slice(0, 80);
 
       grid.innerHTML = visibleList.map(p => {
         const isAvailable = p.stock > 0;
@@ -771,6 +796,8 @@
     }
 
     function applyFilters() {
+      populateFilterOptions();
+
       const search = document.getElementById("search-input").value.toLowerCase().trim();
       const sort = document.getElementById("sort-select").value;
       const w = document.getElementById("f-width").value;
