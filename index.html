@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STOK TIRE — Інтернет-магазин шин | Петропавлівська Борщагівка</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #F4F5F7; color: #14171A; }
+    .accent-bg { background-color: #C8F528; color: #14171A; }
+    .accent-bg:hover { background-color: #b7e615; }
+    .dark-surface { background-color: #16191D; color: #FFFFFF; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ВЕРХНЯ ПАНЕЛЬ (ШАПКА) -->
+  <header class="dark-surface sticky top-0 z-40 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-lg accent-bg flex items-center justify-center font-extrabold text-lg tracking-tighter">
+          ST
+        </div>
+        <div>
+          <span class="font-extrabold text-xl tracking-tight text-white">STOK <span class="text-[#C8F528]">TIRE</span></span>
+          <p class="text-[11px] text-gray-400 leading-none hidden sm:block">Магазин шин • Шиномонтаж</p>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#catalog" onclick="filterBySeason('')" class="hover:text-[#C8F528] transition">Усі шини</a>
+        <a href="#catalog" onclick="filterBySeason('Літо')" class="hover:text-[#C8F528] transition">Літні</a>
+        <a href="#catalog" onclick="filterBySeason('Зима')" class="hover:text-[#C8F528] transition">Зимові</a>
+        <a href="#catalog" onclick="filterBySeason('Всесезон')" class="hover:text-[#C8F528] transition">Всесезонні</a>
+        <a href="#services" class="hover:text-[#C8F528] transition">Шиномонтаж</a>
+        <a href="#delivery" class="hover:text-[#C8F528] transition">Контакти</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a data-tg-link href="https://t.me/+380636046300" target="_blank" rel="noopener noreferrer" title="Написати в Telegram" class="px-2.5 py-1.5 rounded-lg bg-[#229ED9] hover:opacity-90 text-xs font-bold text-white transition">
+          TG
+        </a>
+        <a data-viber-link href="viber://chat?number=%2B380636046300" title="Написати у Viber" class="px-2.5 py-1.5 rounded-lg bg-[#7360F2] hover:opacity-90 text-xs font-bold text-white transition">
+          Viber
+        </a>
+        <a id="header-phone" href="tel:+380636046300" class="hidden md:block text-sm font-semibold text-white hover:text-[#C8F528] ml-1">
+          +38 (063) 604-63-00
+        </a>
+        <button onclick="toggleCart()" class="relative accent-bg px-3.5 sm:px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <span class="hidden sm:inline">Кошик</span>
+          <span id="cart-count" class="bg-[#16191D] text-white text-xs px-2 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO + ПІДБІР ШИН -->
+  <section class="dark-surface pt-10 pb-14 border-b border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-6 space-y-4">
+          <span class="inline-block bg-gray-800 text-[#C8F528] text-xs font-semibold px-3 py-1 rounded-full uppercase tracking-wider">
+            Склад нових та стокових шин R14–R22 • Петропавлівська Борщагівка
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+            Підбір шин за <span class="text-[#C8F528]">розміром та сезоном</span> за 30 секунд
+          </h1>
+          <p class="text-gray-400 text-base max-w-xl">
+            Перевірена геометрія без гуль і порізів, чесний залишок протектора, оплата при отриманні на Новій Пошті або самовивіз зі складу на вул. Велика Кільцева, 4Б.
+          </p>
+          <div class="flex flex-wrap gap-6 pt-2 text-sm text-gray-300">
+            <div class="flex items-center gap-2"><span class="text-[#C8F528] font-bold">✓</span> Реальні фото кожного лота</div>
+            <div class="flex items-center gap-2"><span class="text-[#C8F528] font-bold">✓</span> Без передоплати</div>
+            <div class="flex items-center gap-2"><span class="text-[#C8F528] font-bold">✓</span> Знижка 15% на шиномонтаж</div>
+          </div>
+        </div>
+
+        <!-- БЛОК ФІЛЬТРІВ -->
+        <div class="lg:col-span-6 bg-[#20242A] p-6 rounded-2xl border border-gray-700 shadow-xl">
+          <div class="flex items-center justify-between mb-5 border-b border-gray-700 pb-3">
+            <span class="text-base font-extrabold text-white">Підбір шин за параметрами</span>
+            <span class="text-xs text-[#C8F528] font-semibold">R14 – R22 • Легкові • SUV</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Ширина</label>
+              <select id="f-width" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
+                <option value="">Всі</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Профіль</label>
+              <select id="f-profile" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
+                <option value="">Всі</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Діаметр (R)</label>
+              <select id="f-diameter" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
+                <option value="">Всі</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Сезонність</label>
+              <select id="f-season" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
+                <option value="">Всі сезони</option>
+                <option value="Літо">Літо</option>
+                <option value="Зима">Зима</option>
+                <option value="Всесезон">Всесезон</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Бренд</label>
+              <select id="f-brand" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
+                <option value="">Всі бренди</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-gray-400 mb-1">Стан</label>
+              <select id="f-condition" onchange="applyFilters()" class="w-full bg-[#16191D] border border-gray-700 rounded-lg px-3 py-2.5 text-sm text-white">
+                <option value="">Будь-який</option>
+                <option value="Нові">Нові</option>
+                <option value="Сток">Сток / Б/В</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-5 flex gap-3">
+            <button onclick="applyFilters(); document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });" class="flex-1 accent-bg py-3 rounded-xl font-bold text-sm transition cursor-pointer">
+              Показати шини
+            </button>
+            <button onclick="resetFilters()" class="px-4 py-3 rounded-xl bg-gray-800 text-gray-300 hover:text-white text-sm font-medium transition cursor-pointer">
+              Скинути
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- КАТАЛОГ ШИН -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-1 w-full">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+      <div>
+        <h2 class="text-2xl font-extrabold text-gray-900">Каталог шин в наявності</h2>
+        <p id="results-info" class="text-sm text-gray-500 mt-0.5">Завантаження каталогу...</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="search-input" oninput="applyFilters()" type="text" placeholder="Пошук за брендом або розміром..." class="bg-white border border-gray-300 rounded-lg px-3.5 py-2 text-sm w-64 focus:outline-none focus:border-gray-900">
+        <select id="sort-select" onchange="applyFilters()" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm">
+          <option value="default">За замовчуванням</option>
+          <option value="price-asc">Від дешевших</option>
+          <option value="price-desc">Від дорожчих</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="products-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- БЛОК ПОСЛУГ ШИНОМОНТАЖУ -->
+  <section id="services" class="bg-white border-t border-gray-200 py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Власний сервісний бокс • Велика Кільцева, 4Б</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Шиномонтаж та сезонне зберігання</h2>
+        </div>
+        <p class="text-sm text-gray-600 max-w-md mt-2 md:mt-0">
+          При купівлі комплекту шин у <strong>STOK TIRE</strong> діє фіксована знижка 15% на повний комплекс робіт.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#F4F5F7] border border-gray-200">
+          <div class="text-sm font-bold text-gray-500">Комплекс R14–R16</div>
+          <div class="text-2xl font-extrabold mt-1">від 900 грн</div>
+          <p class="text-sm text-gray-600 mt-2">Зняття/встановлення 4 коліс, демонтаж, монтаж, балансування та нові вентилі.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#F4F5F7] border border-gray-200">
+          <div class="text-sm font-bold text-gray-500">Комплекс R17–R22</div>
+          <div class="text-2xl font-extrabold mt-1">від 1 250 грн</div>
+          <p class="text-sm text-gray-600 mt-2">Робота на сучасному обладнанні з акуратним бортуванням низькопрофільної гуми.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#16191D] text-white">
+          <div class="text-sm font-bold text-[#C8F528]">Шинний готель</div>
+          <div class="text-2xl font-extrabold mt-1">150 грн / міс</div>
+          <p class="text-sm text-gray-300 mt-2">Правильне вертикальне зберігання комплекту шин у сухому вентильованому приміщенні.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДОСТАВКА, ОПЛАТА ТА КОНТАКТИ -->
+  <section id="delivery" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl border border-gray-200">
+        <h3 class="font-extrabold text-lg mb-2">Доставка по Україні</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Відправляємо <strong>Новою Поштою</strong> або <strong>Делівері</strong> у день підтвердження заявки (якщо замовлення оформлено до 15:00).
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-gray-200">
+        <h3 class="font-extrabold text-lg mb-2">Оплата без ризиків</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Оглядаєте шини у відділенні пошти, перевіряєте дату виробництва та протектор і сплачуєте <strong>накладеним платежем</strong> при отриманні або на рахунок ФОП/ТОВ.
+        </p>
+      </div>
+      <div class="bg-white p-6 rounded-2xl border border-gray-200">
+        <h3 class="font-extrabold text-lg mb-2">Склад та самовивіз</h3>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          <strong>с. Петропавлівська Борщагівка, вул. Велика Кільцева, 4Б</strong><br>
+          Тел.: <a href="tel:+380636046300" class="font-bold text-gray-900 underline">+38 (063) 604-63-00</a>
+        </p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <a id="map-link" href="https://www.google.com/maps/search/?api=1&query=50.427534,30.355706" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-[#16191D] text-[#C8F528] px-3 py-1.5 rounded-lg hover:opacity-90 transition">
+            Google Карти →
+          </a>
+          <a data-tg-link href="https://t.me/+380636046300" target="_blank" rel="noopener noreferrer" class="text-xs font-bold bg-[#229ED9] text-white px-3 py-1.5 rounded-lg hover:opacity-90 transition">
+            Написати в Telegram
+          </a>
+          <a data-viber-link href="viber://chat?number=%2B380636046300" class="text-xs font-bold bg-[#7360F2] text-white px-3 py-1.5 rounded-lg hover:opacity-90 transition">
+            Написати у Viber
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФУТЕР -->
+  <footer class="dark-surface py-8 border-t border-gray-800 text-sm text-gray-400">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div>© 2026 <strong class="text-white">STOK TIRE</strong> • с. Петропавлівська Борщагівка, вул. Велика Кільцева, 4Б</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a data-tg-link href="https://t.me/+380636046300" target="_blank" rel="noopener noreferrer" class="text-[#229ED9] font-semibold hover:underline">Telegram</a>
+        <a data-viber-link href="viber://chat?number=%2B380636046300" class="text-[#9d8df7] font-semibold hover:underline">Viber</a>
+        <a id="footer-phone" href="tel:+380636046300" class="text-white font-semibold hover:text-[#C8F528]">+38 (063) 604-63-00</a>
+        <span>• Пн–Сб 09:00 – 19:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ВІКНО ДЕТАЛЬНОГО ПЕРЕГЛЯДУ ЛОТА (ГАЛЕРЕЯ РЕАЛЬНИХ ФОТО) -->
+  <div id="lot-modal" onclick="if(event.target===this) closeLotModal()" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden my-auto relative">
+      <button onclick="closeLotModal()" title="Закрити" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-800 flex items-center justify-center text-2xl font-bold cursor-pointer">
+        &times;
+      </button>
+
+      <div class="grid md:grid-cols-12">
+        <!-- ЛІВА ЧАСТИНА: ГАЛЕРЕЯ РЕАЛЬНИХ ФОТО -->
+        <div class="md:col-span-7 bg-[#F4F5F7] p-5 sm:p-6 flex flex-col justify-between">
+          <div class="relative bg-white rounded-2xl border border-gray-200 h-72 sm:h-96 flex items-center justify-center overflow-hidden">
+            <div id="lot-main-media" class="w-full h-full flex items-center justify-center"></div>
+
+            <button id="lot-prev-btn" onclick="changeLotPhoto(-1)" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black text-white items-center justify-center text-lg font-bold cursor-pointer">
+              &#10094;
+            </button>
+            <button id="lot-next-btn" onclick="changeLotPhoto(1)" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/65 hover:bg-black text-white items-center justify-center text-lg font-bold cursor-pointer">
+              &#10095;
+            </button>
+            <span id="lot-photo-counter" class="hidden absolute bottom-3 right-3 bg-black/70 text-white text-xs font-semibold px-2.5 py-1 rounded-full"></span>
+          </div>
+
+          <!-- Мініатюри фото -->
+          <div id="lot-thumbs" class="flex gap-2.5 mt-4 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- ПРАВА ЧАСТИНА: ХАРАКТЕРИСТИКИ ТА ЗАМОВЛЕННЯ -->
+        <div class="md:col-span-5 p-6 sm:p-7 flex flex-col justify-between">
+          <div>
+            <div id="lot-badges" class="flex flex-wrap gap-2 mb-3"></div>
+            <div id="lot-brand" class="text-xs font-bold uppercase tracking-wider text-gray-400"></div>
+            <h3 id="lot-title" class="text-2xl font-extrabold text-gray-900 mt-0.5 leading-tight"></h3>
+            <div id="lot-size-pill" class="inline-block mt-2 bg-gray-900 text-[#C8F528] font-extrabold text-sm px-3 py-1 rounded-lg"></div>
+
+            <div class="mt-5 space-y-2.5 text-sm border-t border-b border-gray-100 py-4">
+              <div class="flex justify-between">
+                <span class="text-gray-500">Сезонність:</span>
+                <span id="lot-season" class="font-semibold text-gray-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Стан шини:</span>
+                <span id="lot-condition" class="font-semibold text-gray-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Залишок протектора:</span>
+                <span id="lot-tread" class="font-semibold text-gray-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Рік випуску (DOT):</span>
+                <span id="lot-year" class="font-semibold text-gray-900"></span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-500">Наявність на складі:</span>
+                <span id="lot-stock" class="font-bold"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6">
+            <div id="lot-price-block" class="mb-4"></div>
+            <div id="lot-actions" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ВИСУВНИЙ КОШИК -->
+  <div id="cart-modal" onclick="if(event.target===this) toggleCart(false)" class="fixed inset-0 bg-black/60 z-50 hidden justify-end">
+    <div class="bg-white w-full max-w-md h-full flex flex-col justify-between p-6 overflow-y-auto">
+      <div>
+        <div class="flex items-center justify-between border-b pb-4">
+          <h3 class="text-xl font-extrabold">Ваше замовлення</h3>
+          <button onclick="toggleCart(false)" class="text-gray-400 hover:text-black text-2xl leading-none cursor-pointer">&times;</button>
+        </div>
+        <div id="cart-items" class="divide-y my-4"></div>
+      </div>
+
+      <div class="border-t pt-4 space-y-4">
+        <div class="flex justify-between items-center text-lg font-extrabold">
+          <span>Разом:</span>
+          <span id="cart-total">0 грн</span>
+        </div>
+
+        <form id="order-form" onsubmit="submitOrder(event)" class="space-y-3">
+          <input type="text" id="cust-name" required placeholder="Ваше ім'я" class="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm">
+          <input type="tel" id="cust-phone" required placeholder="+38 (0__) ___-__-__" class="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm">
+          <input type="text" id="cust-city" required placeholder="Місто та відділення Нової Пошти (або самовивіз Велика Кільцева, 4Б)" class="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm">
+          <select id="cust-payment" class="w-full border border-gray-300 rounded-lg px-3.5 py-2.5 text-sm bg-white">
+            <option value="Накладений платіж при отриманні">Оплата при отриманні (Нова Пошта)</option>
+            <option value="Самовивіз (Велика Кільцева, 4Б)">Самовивіз (Петропавлівська Борщагівка, Велика Кільцева, 4Б)</option>
+            <option value="Безготівковий рахунок (ФОП / ПДВ)">Безготівковий розрахунок</option>
+          </select>
+          <button id="submit-btn" type="submit" class="w-full accent-bg py-3.5 rounded-xl font-extrabold text-sm transition cursor-pointer">
+            Оформити замовлення без передплати
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // НАЛАШТУВАННЯ МАГАЗИНУ STOK TIRE
+    // =========================================================================
+    const CONFIG = {
+      SHOP_PHONE_DISPLAY: "+38 (063) 604-63-00",
+      SHOP_PHONE_LINK: "+380636046300",
+      TELEGRAM_URL: "https://t.me/+380636046300",
+      VIBER_URL: "viber://chat?number=%2B380636046300",
+      SHOP_ADDRESS: "с. Петропавлівська Борщагівка, вул. Велика Кільцева, 4Б",
+      SHOP_MAP_URL: "https://www.google.com/maps/search/?api=1&query=50.427534,30.355706",
+
+      // Вставте сюди посилання на опублікований лист «Каталог_Шин» з Google Таблиці (формат CSV)
+      // Приклад: "https://docs.google.com/spreadsheets/d/e/2PACX-.../pub?gid=123456&single=true&output=csv"
+      GOOGLE_SHEET_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFRunEto_OxMqBUsMry98drGm8iqqeSiMy156HcR9CZxpor-mQocK_mutS0JXJqA/pub?gid=1578872063&single=true&output=csv",
+
+      // Дані Telegram-бота для миттєвого отримання заявок
+      TELEGRAM_BOT_TOKEN: "",
+      TELEGRAM_CHAT_ID: ""
+    };
+
+    document.getElementById("header-phone").innerText = CONFIG.SHOP_PHONE_DISPLAY;
+    document.getElementById("header-phone").href = `tel:${CONFIG.SHOP_PHONE_LINK}`;
+    document.getElementById("footer-phone").innerText = CONFIG.SHOP_PHONE_DISPLAY;
+    document.getElementById("footer-phone").href = `tel:${CONFIG.SHOP_PHONE_LINK}`;
+    document.getElementById("map-link").href = CONFIG.SHOP_MAP_URL;
+    document.querySelectorAll("[data-tg-link]").forEach(el => el.href = CONFIG.TELEGRAM_URL);
+    document.querySelectorAll("[data-viber-link]").forEach(el => el.href = CONFIG.VIBER_URL);
+
+    // Демо-база шин (працює, поки не вказано GOOGLE_SHEET_CSV_URL)
+    let products = [
+      { id: 1, brand: "Michelin", model: "Pilot Sport 5", width: "225", profile: "45", diameter: "R17", season: "Літо", condition: "Нові", tread: "Нова (8 мм)", year: "2026", price: 4650, stock: 8, badge: "Топ продажів", image: "" },
+      { id: 2, brand: "Michelin", model: "Pilot Sport 5", width: "245", profile: "40", diameter: "R18", season: "Літо", condition: "Нові", tread: "Нова (8 мм)", year: "2026", price: 6190, stock: 4, badge: "Свіжий рік", image: "" },
+      { id: 3, brand: "Michelin", model: "Pilot Sport 4 SUV", width: "285", profile: "35", diameter: "R22", season: "Літо", condition: "Нові", tread: "Нова (8 мм)", year: "2026", price: 13900, stock: 4, badge: "Преміум SUV", image: "" },
+      { id: 4, brand: "Continental", model: "WinterContact TS 870", width: "205", profile: "55", diameter: "R16", season: "Зима", condition: "Нові", tread: "Нова (8.5 мм)", year: "2025", price: 3790, stock: 12, badge: "Хіт зими", image: "" },
+      { id: 5, brand: "Goodyear", model: "Vector 4Seasons Gen-3", width: "195", profile: "65", diameter: "R15", season: "Всесезон", condition: "Сток", tread: "7.2 мм", year: "2024", price: 2450, stock: 4, badge: "Сток Європа", image: "" },
+      { id: 6, brand: "Bridgestone", model: "Potenza Sport", width: "275", profile: "35", diameter: "R21", season: "Літо", condition: "Нові", tread: "Нова (8 мм)", year: "2026", price: 11450, stock: 4, badge: "В наявності", image: "" },
+      { id: 7, brand: "Hankook", model: "Ventus Prime 4 K135", width: "205", profile: "55", diameter: "R16", season: "Літо", condition: "Нові", tread: "Нова (8 мм)", year: "2026", price: 2980, stock: 16, badge: "Оптимальний вибір", image: "" },
+      { id: 8, brand: "Nokian", model: "Hakkapeliitta R5", width: "225", profile: "50", diameter: "R17", season: "Зима", condition: "Сток", tread: "7.5 мм", year: "2024", price: 3600, stock: 4, badge: "Сток без пробігу по UA", image: "" }
+    ];
+
+    let dataSourceStatus = "Демо-каталог (підключіть GOOGLE_SHEET_CSV_URL для завантаження повної бази)";
+    let cart = JSON.parse(localStorage.getItem("stok_tire_cart") || "[]");
+    let currentLot = null;
+    let currentLotPhotos = [];
+    let currentPhotoIdx = 0;
+
+    // Конвертує посилання на Google Диск у пряме посилання на зображення
+    function normalizePhotoUrl(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return "";
+      const driveMatch = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/uc?export=view&id=${driveMatch[1]}`;
+      }
+      return clean;
+    }
+
+    // Витягує масив реальних фото лота (підтримує одне або кілька посилань через кому, крапку з комою чи пробіл)
+    function extractPhotoUrls(rawImageField) {
+      if (!rawImageField) return [];
+      return String(rawImageField)
+        .split(/[\s,;]+/)
+        .map(normalizePhotoUrl)
+        .filter(u => /^https?:\/\//i.test(u) || u.startsWith("data:image/") || u.startsWith("./") || u.startsWith("/"));
+    }
+
+    function tirePlaceholderSvg(sizeClass = "w-16 h-16", colorClass = "text-gray-700") {
+      return `
+        <svg class="${sizeClass} ${colorClass}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>
+        </svg>
+      `;
+    }
+
+    // Автоматично визначає роздільник CSV (кома або крапка з комою)
+    function parseCSV(text) {
+      const firstLine = text.split(/\r?\n/)[0] || "";
+      const delimiter = (firstLine.split(";").length > firstLine.split(",").length) ? ";" : ",";
+      const rows = [];
+      let row = [], val = "", inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { val += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === delimiter && !inQuotes) { row.push(val.trim()); val = ""; }
+        else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(val.trim());
+          if (row.some(c => c !== "")) rows.push(row);
+          row = []; val = "";
+        } else { val += ch; }
+      }
+      if (val || row.length) { row.push(val.trim()); rows.push(row); }
+      return rows;
+    }
+
+    // Нормалізація радіусу: "17", "r17", "R 17" -> "R17"
+    function normalizeDiameter(val) {
+      const digits = String(val || "").replace(/\D/g, "");
+      return digits ? `R${digits}` : String(val || "").trim().toUpperCase();
+    }
+
+    function populateFilterOptions() {
+      const fill = (id, key, defaultLabel, numericSort = false) => {
+        const select = document.getElementById(id);
+        const currentVal = select.value;
+        let unique = [...new Set(products.map(p => p[key]).filter(Boolean))];
+        if (numericSort) {
+          unique.sort((a, b) => Number(String(a).replace(/\D/g, "")) - Number(String(b).replace(/\D/g, "")));
+        } else {
+          unique.sort();
+        }
+        select.innerHTML = `<option value="">${defaultLabel}</option>` +
+          unique.map(v => `<option value="${v}">${v}</option>`).join("");
+        if (unique.includes(currentVal)) select.value = currentVal;
+      };
+      fill("f-width", "width", "Всі", true);
+      fill("f-profile", "profile", "Всі", true);
+      fill("f-diameter", "diameter", "Всі", true);
+      fill("f-brand", "brand", "Всі бренди", false);
+    }
+
+    async function loadFromGoogleSheet() {
+      if (CONFIG.GOOGLE_SHEET_CSV_URL) {
+        try {
+          const sep = CONFIG.GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?";
+          const url = `${CONFIG.GOOGLE_SHEET_CSV_URL}${sep}_t=${Date.now()}`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+          const csv = await res.text();
+          const rows = parseCSV(csv).slice(1);
+
+          const parsed = rows
+            .filter(cols => cols[0] && cols[1])
+            .map((cols, idx) => ({
+              id: idx + 1,
+              brand: String(cols[0] || "").trim(),
+              model: String(cols[1] || "").trim(),
+              width: String(cols[2] || "").trim(),
+              profile: String(cols[3] || "").trim(),
+              diameter: normalizeDiameter(cols[4]),
+              season: String(cols[5] || "").trim(),
+              condition: String(cols[6] || "Нові").trim(),
+              tread: String(cols[7] || "").trim(),
+              year: String(cols[8] || "2026").trim(),
+              price: Number(String(cols[9] || "0").replace(/[^\d.]/g, "")) || 0,
+              stock: Number(String(cols[10] || "0").replace(/[^\d]/g, "")) || 0,
+              badge: String(cols[11] || "").trim(),
+              image: String(cols[12] || "").trim()
+            }));
+
+          if (parsed.length > 0) {
+            products = parsed;
+            const inStockCount = products.filter(p => p.stock > 0).length;
+            dataSourceStatus = `База підключена: в наявності ${inStockCount} поз. (всього в каталозі ${products.length} розмірів)`;
+          } else {
+            dataSourceStatus = "Увага: таблиця завантажилася, але не знайдено рядків із товарами. Перевірте, чи опублікована саме вкладка «Каталог_Шин».";
+          }
+        } catch (e) {
+          console.error("Помилка читання Google Таблиці:", e);
+          dataSourceStatus = "Помилка завантаження Google Таблиці (перевірте CSV-посилання або відкрийте сайт через хостинг).";
+        }
+      }
+      populateFilterOptions();
+      renderProducts(products.filter(p => p.stock > 0), false);
+    }
+
+    function openLotModal(id) {
+      const item = products.find(p => p.id === id);
+      if (!item) return;
+
+      currentLot = item;
+      currentLotPhotos = extractPhotoUrls(item.image);
+      currentPhotoIdx = 0;
+
+      const isAvailable = item.stock > 0;
+      const seasonColor = item.season === "Зима"
+        ? "bg-sky-100 text-sky-800"
+        : item.season === "Літо"
+          ? "bg-amber-100 text-amber-800"
+          : "bg-emerald-100 text-emerald-800";
+
+      document.getElementById("lot-badges").innerHTML = `
+        <span class="text-xs font-bold uppercase px-2.5 py-1 rounded-md ${seasonColor}">${item.season || "Сезон"}</span>
+        ${item.badge ? `<span class="text-xs font-bold px-2.5 py-1 rounded-md accent-bg">${item.badge}</span>` : ""}
+      `;
+      document.getElementById("lot-brand").innerText = item.brand;
+      document.getElementById("lot-title").innerText = item.model;
+      document.getElementById("lot-size-pill").innerText = `${item.width}/${item.profile} ${item.diameter}`;
+      document.getElementById("lot-season").innerText = item.season || "—";
+      document.getElementById("lot-condition").innerText = item.condition || "—";
+      document.getElementById("lot-tread").innerText = item.tread || "Уточнюється";
+      document.getElementById("lot-year").innerText = item.year ? `${item.year} р.в.` : "—";
+
+      const stockEl = document.getElementById("lot-stock");
+      if (isAvailable) {
+        stockEl.className = "font-bold text-emerald-600";
+        stockEl.innerText = `В наявності (${item.stock} шт)`;
+      } else {
+        stockEl.className = "font-bold text-amber-600";
+        stockEl.innerText = "Під замовлення";
+      }
+
+      const priceBlock = document.getElementById("lot-price-block");
+      if (isAvailable && item.price > 0) {
+        const setPrice = item.price * Math.min(4, item.stock);
+        priceBlock.innerHTML = `
+          <div class="text-3xl font-extrabold text-gray-900">${item.price.toLocaleString("uk-UA")} грн <span class="text-sm font-medium text-gray-400">/ шт</span></div>
+          <div class="text-xs text-gray-500 mt-1">Комплект (${Math.min(4, item.stock)} шт): <strong class="text-gray-800">${setPrice.toLocaleString("uk-UA")} грн</strong></div>
+        `;
+      } else {
+        priceBlock.innerHTML = `
+          <div class="text-xl font-extrabold text-gray-700">${item.price > 0 ? item.price.toLocaleString("uk-UA") + " грн / шт" : "Ціну уточнюйте у менеджера"}</div>
+        `;
+      }
+
+      const actionsEl = document.getElementById("lot-actions");
+      const lotQueryText = encodeURIComponent(`Вітаю! Цікавить шина ${item.brand} ${item.model} ${item.width}/${item.profile} ${item.diameter} (${item.year} р.в.). Чи є реальні фото та актуальна наявність?`);
+      if (isAvailable) {
+        actionsEl.innerHTML = `
+          <button onclick="addToCart(${item.id}); closeLotModal();" class="w-full accent-bg py-3.5 rounded-xl font-extrabold text-sm transition cursor-pointer">
+            Додати в кошик та оформити
+          </button>
+          <a href="${CONFIG.TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-[#229ED9] hover:opacity-95 text-white font-bold text-sm py-3 rounded-xl transition">
+            Запитати в Telegram
+          </a>
+        `;
+      } else {
+        actionsEl.innerHTML = `
+          <a href="${CONFIG.TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-[#229ED9] hover:opacity-95 text-white font-bold text-sm py-3.5 rounded-xl transition">
+            Уточнити наявність в Telegram
+          </a>
+          <a href="tel:${CONFIG.SHOP_PHONE_LINK}" class="block text-center w-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-sm py-3 rounded-xl transition">
+            Зателефонувати ${CONFIG.SHOP_PHONE_DISPLAY}
+          </a>
+        `;
+      }
+
+      renderLotGallery();
+
+      const modal = document.getElementById("lot-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function renderLotGallery() {
+      const mainMedia = document.getElementById("lot-main-media");
+      const thumbsEl = document.getElementById("lot-thumbs");
+      const prevBtn = document.getElementById("lot-prev-btn");
+      const nextBtn = document.getElementById("lot-next-btn");
+      const counterEl = document.getElementById("lot-photo-counter");
+
+      if (currentLotPhotos.length === 0) {
+        mainMedia.innerHTML = `
+          <div class="text-center p-6">
+            <div class="flex justify-center mb-3">${tirePlaceholderSvg("w-20 h-20", "text-gray-500")}</div>
+            <p class="text-sm font-bold text-gray-700">Фото для цього лота ще не додано в таблицю</p>
+            <p class="text-xs text-gray-500 mt-1">Вкажіть посилання на реальне фото в колонці <strong>image</strong> Google Таблиці — воно з'явиться тут автоматично.</p>
+          </div>
+        `;
+        thumbsEl.innerHTML = "";
+        prevBtn.classList.add("hidden");
+        prevBtn.classList.remove("flex");
+        nextBtn.classList.add("hidden");
+        nextBtn.classList.remove("flex");
+        counterEl.classList.add("hidden");
+        return;
+      }
+
+      const activeUrl = currentLotPhotos[currentPhotoIdx] || currentLotPhotos[0];
+      mainMedia.innerHTML = `
+        <img src="${activeUrl}" alt="${currentLot ? currentLot.brand + ' ' + currentLot.model : 'Фото шини'}"
+          onerror="this.outerHTML='<div class=\'p-6 text-center text-sm text-red-600\'>Не вдалося завантажити фото за посиланням. Перевірте доступ до файлу (має бути відкритий для всіх за посиланням).</div>'"
+          class="w-full h-full object-contain p-2" />
+      `;
+
+      if (currentLotPhotos.length > 1) {
+        prevBtn.classList.remove("hidden");
+        prevBtn.classList.add("flex");
+        nextBtn.classList.remove("hidden");
+        nextBtn.classList.add("flex");
+        counterEl.classList.remove("hidden");
+        counterEl.innerText = `${currentPhotoIdx + 1} / ${currentLotPhotos.length}`;
+      } else {
+        prevBtn.classList.add("hidden");
+        prevBtn.classList.remove("flex");
+        nextBtn.classList.add("hidden");
+        nextBtn.classList.remove("flex");
+        counterEl.classList.add("hidden");
+      }
+
+      thumbsEl.innerHTML = currentLotPhotos.map((url, idx) => `
+        <button type="button" onclick="selectLotPhoto(${idx})"
+          class="w-20 h-16 rounded-xl border-2 overflow-hidden shrink-0 bg-white cursor-pointer transition ${idx === currentPhotoIdx ? 'border-[#16191D] ring-2 ring-[#C8F528]' : 'border-gray-200 opacity-70 hover:opacity-100'}">
+          <img src="${url}" alt="Фото ${idx + 1}" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+    }
+
+    function selectLotPhoto(idx) {
+      if (!currentLotPhotos.length) return;
+      currentPhotoIdx = (idx + currentLotPhotos.length) % currentLotPhotos.length;
+      renderLotGallery();
+    }
+
+    function changeLotPhoto(delta) {
+      selectLotPhoto(currentPhotoIdx + delta);
+    }
+
+    function closeLotModal() {
+      const modal = document.getElementById("lot-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentLot = null;
+    }
+
+    function renderProducts(list, isFilteredSearch = false) {
+      const grid = document.getElementById("products-grid");
+      const inStockShown = list.filter(p => p.stock > 0).length;
+      document.getElementById("results-info").innerText =
+        `${dataSourceStatus} • Показано: ${list.length} (в наявності: ${inStockShown})`;
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-gray-200 text-gray-500">
+          За обраними параметрами шин не знайдено. Спробуйте скинути фільтри або зателефонуйте нам: <a href="tel:${CONFIG.SHOP_PHONE_LINK}" class="font-bold text-gray-900 underline">${CONFIG.SHOP_PHONE_DISPLAY}</a>.
+        </div>`;
+        return;
+      }
+
+      const sortedList = [...list].sort((a, b) => (b.stock > 0 ? 1 : 0) - (a.stock > 0 ? 1 : 0));
+      const visibleList = sortedList.slice(0, 60);
+
+      grid.innerHTML = visibleList.map(p => {
+        const isAvailable = p.stock > 0;
+        const photos = extractPhotoUrls(p.image);
+        const seasonColor = p.season === "Зима"
+          ? "bg-sky-100 text-sky-800"
+          : p.season === "Літо"
+            ? "bg-amber-100 text-amber-800"
+            : "bg-emerald-100 text-emerald-800";
+
+        const visualBlock = photos.length > 0
+          ? `<div onclick="openLotModal(${p.id})" class="relative h-32 w-full rounded-xl mb-4 bg-[#F4F5F7] overflow-hidden cursor-pointer group">
+              <img src="${photos[0]}" alt="${p.brand} ${p.model}" class="h-full w-full object-cover group-hover:scale-105 transition" />
+              ${photos.length > 1 ? `<span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">📷 ${photos.length} фото</span>` : `<span class="absolute bottom-2 right-2 bg-black/75 text-white text-[11px] font-bold px-2 py-0.5 rounded-md">📷 Фото</span>`}
+            </div>`
+          : `<div onclick="openLotModal(${p.id})" class="relative h-32 bg-[#F4F5F7] rounded-xl flex flex-col items-center justify-center mb-4 cursor-pointer hover:bg-gray-200/70 transition">
+              ${tirePlaceholderSvg("w-14 h-14", isAvailable ? "text-gray-700" : "text-gray-400")}
+              <span class="text-[11px] font-semibold text-gray-500 mt-1">Огляд лота →</span>
+            </div>`;
+
+        const priceBlock = isAvailable
+          ? `<div class="flex items-baseline justify-between mb-3">
+              <div>
+                <span class="text-xl font-extrabold text-gray-900">${p.price.toLocaleString("uk-UA")} грн</span>
+                <span class="text-xs text-gray-400">/ шт</span>
+              </div>
+              <span class="text-xs text-emerald-600 font-semibold">В наявності: ${p.stock} шт</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openLotModal(${p.id})" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+                Огляд / Фото
+              </button>
+              <button onclick="addToCart(${p.id})" class="w-full bg-[#16191D] hover:bg-[#C8F528] hover:text-[#16191D] text-white font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+                В кошик
+              </button>
+            </div>`
+          : `<div class="flex items-baseline justify-between mb-3">
+              <span class="text-sm font-bold text-gray-500">${p.price > 0 ? p.price.toLocaleString("uk-UA") + ' грн / шт' : 'Ціну уточнюйте'}</span>
+              <span class="text-xs text-amber-600 font-semibold">Під замовлення</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="openLotModal(${p.id})" class="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-xs py-2.5 rounded-xl transition cursor-pointer">
+                Деталі
+              </button>
+              <a href="${CONFIG.TELEGRAM_URL}" target="_blank" rel="noopener noreferrer" class="block text-center w-full bg-[#229ED9] hover:opacity-90 text-white font-bold text-xs py-2.5 rounded-xl transition">
+                Уточнити в TG
+              </a>
+            </div>`;
+
+        return `
+          <div class="bg-white rounded-2xl border ${isAvailable ? 'border-gray-200' : 'border-gray-200/70 opacity-85'} p-5 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="flex justify-between items-start gap-2 mb-3">
+                <span class="text-[11px] font-bold uppercase px-2.5 py-1 rounded-md ${seasonColor}">
+                  ${p.season}
+                </span>
+                ${isAvailable && p.badge ? `<span class="text-[11px] font-bold px-2.5 py-1 rounded-md accent-bg">${p.badge}</span>` : ""}
+                ${!isAvailable ? `<span class="text-[11px] font-semibold px-2.5 py-1 rounded-md bg-gray-100 text-gray-500">Немає в наявності</span>` : ""}
+              </div>
+
+              ${visualBlock}
+
+              <div onclick="openLotModal(${p.id})" class="cursor-pointer">
+                <div class="text-xs font-semibold text-gray-400 uppercase">${p.brand}</div>
+                <h3 class="font-extrabold text-base text-gray-900 leading-snug hover:underline">${p.model}</h3>
+                <p class="text-xs text-gray-700 mt-1.5 font-semibold">
+                  ${p.width}/${p.profile} ${p.diameter} • ${p.year} р.в.
+                </p>
+                <p class="text-[11px] text-gray-500 mt-0.5">
+                  Стан: ${p.condition}${p.tread ? ` • Протектор: ${p.tread}` : ""}
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-gray-100">
+              ${priceBlock}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function filterBySeason(season) {
+      document.getElementById("f-season").value = season;
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const search = document.getElementById("search-input").value.toLowerCase().trim();
+      const sort = document.getElementById("sort-select").value;
+      const w = document.getElementById("f-width").value;
+      const pr = document.getElementById("f-profile").value;
+      const d = document.getElementById("f-diameter").value;
+      const s = document.getElementById("f-season").value;
+      const b = document.getElementById("f-brand").value;
+      const cond = document.getElementById("f-condition").value;
+
+      const hasAnyFilter = Boolean(search || w || pr || d || s || b || cond);
+
+      let filtered = products.filter(p => {
+        if (!hasAnyFilter && p.stock <= 0) return false;
+
+        if (w && p.width !== w) return false;
+        if (pr && p.profile !== pr) return false;
+        if (d && p.diameter !== d) return false;
+        if (s && p.season !== s) return false;
+        if (b && p.brand !== b) return false;
+        if (cond && p.condition !== cond) return false;
+
+        if (search) {
+          const sizeSlash = `${p.width}/${p.profile}`;
+          const sizeSpace = `${p.width} ${p.profile}`;
+          const text = `${p.brand} ${p.model} ${sizeSlash} ${sizeSpace} ${p.diameter} ${p.season} ${p.condition}`.toLowerCase();
+          if (!text.includes(search)) return false;
+        }
+        return true;
+      });
+
+      if (sort === "price-asc") filtered.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") filtered.sort((a, b) => b.price - a.price);
+
+      renderProducts(filtered, hasAnyFilter);
+    }
+
+    function resetFilters() {
+      ["f-width", "f-profile", "f-diameter", "f-season", "f-brand", "f-condition"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      document.getElementById("sort-select").value = "default";
+      document.getElementById("search-input").value = "";
+      applyFilters();
+    }
+
+    function saveCart() {
+      localStorage.setItem("stok_tire_cart", JSON.stringify(cart));
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      if (!item || item.stock <= 0) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty < item.stock) existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: Math.min(4, item.stock) });
+      }
+      saveCart();
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      const newQty = cart[idx].qty + delta;
+      if (newQty <= 0) {
+        cart.splice(idx, 1);
+      } else if (newQty <= cart[idx].stock) {
+        cart[idx].qty = newQty;
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      document.getElementById("cart-count").innerText = totalCount;
+      document.getElementById("cart-total").innerText = `${totalPrice.toLocaleString("uk-UA")} грн`;
+
+      const container = document.getElementById("cart-items");
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-sm text-gray-400 py-8 text-center">Кошик порожній. Оберіть шини в каталозі.</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-bold text-sm">${item.brand} ${item.model}</div>
+            <div class="text-xs text-gray-500">${item.width}/${item.profile} ${item.diameter} • ${item.price.toLocaleString("uk-UA")} грн / шт</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded bg-gray-100 font-bold cursor-pointer">-</button>
+            <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded bg-gray-100 font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(forceOpen = false) {
+      const modal = document.getElementById("cart-modal");
+      if (forceOpen === true) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      } else if (forceOpen === false) {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      } else {
+        modal.classList.toggle("hidden");
+        modal.classList.toggle("flex");
+      }
+    }
+
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return alert("Додайте хоча б одну шину в кошик.");
+
+      const btn = document.getElementById("submit-btn");
+      btn.disabled = true;
+      btn.innerText = "Відправка замовлення...";
+
+      const name = document.getElementById("cust-name").value;
+      const phone = document.getElementById("cust-phone").value;
+      const city = document.getElementById("cust-city").value;
+      const payment = document.getElementById("cust-payment").value;
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      const itemsText = cart.map(i => `• ${i.brand} ${i.model} (${i.width}/${i.profile} ${i.diameter}, ${i.season}, ${i.condition}) — ${i.qty} шт × ${i.price} грн`).join("\n");
+      const message = `🛒 Нове замовлення STOK TIRE!\n\n👤 Клієнт: ${name}\n📞 Телефон: ${phone}\n🚚 Доставка: ${city}\n💳 Оплата: ${payment}\n\n📦 Шини:\n${itemsText}\n\n💰 Разом: ${total} грн`;
+
+      try {
+        if (CONFIG.TELEGRAM_BOT_TOKEN && CONFIG.TELEGRAM_CHAT_ID) {
+          const response = await fetch(`https://api.telegram.org/bot${CONFIG.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: CONFIG.TELEGRAM_CHAT_ID, text: message })
+          });
+          if (!response.ok) throw new Error("Telegram API error");
+        }
+
+        alert(`Дякуємо, ${name}! Замовлення прийнято. Менеджер STOK TIRE зв'яжеться з вами за номером ${phone} найближчим часом.`);
+        cart = [];
+        saveCart();
+        updateCartUI();
+        toggleCart(false);
+        e.target.reset();
+      } catch (err) {
+        alert(`Не вдалося автоматично надіслати заявку. Будь ласка, зателефонуйте нам напряму: ${CONFIG.SHOP_PHONE_DISPLAY}`);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Оформити замовлення без передплати";
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeLotModal();
+        toggleCart(false);
+      }
+    });
+
+    updateCartUI();
+    loadFromGoogleSheet();
+  </script>
+</body>
+</html>
